@@ -4,183 +4,514 @@ Aurora Craftox Games
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aurora Craftox Games | Próximamente</title>
+    <title>Aurora Craftox Games | Ingeniería y Desarrollo de Software</title>
     <style>
+        /* 
+            Aurora Craftox Games - Sistema Corporativo Global
+            Hoja de estilos modular escrita desde cero. 
+            Cero dependencias externas. 
+        */
+
         :root {
-            --bg-color: #0b0f19;
-            --card-bg: #131c2e;
-            --accent-purple: #8b5cf6;
-            --accent-cyan: #06b6d4;
-            --text-main: #f3f4f6;
-            --text-muted: #9ca3af;
+            --color-fondo-base: #030712;
+            --color-fondo-panel: #070f1e;
+            --color-fondo-tarjeta: #0b172c;
+            --color-fondo-hover: #0f2140;
+            --color-borde-primario: #004488;
+            --color-borde-secundario: #0066cc;
+            --color-texto-principal: #e2e8f0;
+            --color-texto-secundario: #94a3b8;
+            --color-acento-cyan: #00e1ff;
+            --color-acento-azul: #0066ff;
+            --color-atencion: #00d4ff;
         }
 
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            overflow-x: hidden;
+            background-color: var(--color-fondo-base);
+            color: var(--color-texto-principal);
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.7;
+            letter-spacing: 0.02em;
         }
 
+        .contenedor-general {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Cabecera Corporativa */
         header {
-            text-align: center;
-            padding: 80px 20px 40px 20px;
-            background: linear-gradient(180deg, rgba(139, 92, 246, 0.15) 0%, rgba(11, 15, 25, 0) 100%);
+            background-color: var(--color-fondo-panel);
+            border-bottom: 2px solid var(--color-borde-primario);
+            padding: 25px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
-        h1 {
-            font-size: 3rem;
-            margin-bottom: 10px;
-            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-purple));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-marca {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-simbolo {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--color-acento-cyan), var(--color-acento-azul));
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--color-fondo-base);
+            font-size: 18px;
+        }
+
+        h1.logo-texto {
+            color: var(--color-acento-cyan);
             text-transform: uppercase;
-            letter-spacing: 2px;
+            font-size: 1.35rem;
+            letter-spacing: 3px;
+            font-weight: 700;
         }
 
-        .subtitle {
-            font-size: 1.2rem;
-            color: var(--text-muted);
+        nav.menu-navegacion ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav.menu-navegacion a {
+            color: var(--color-texto-secundario);
+            text-decoration: none;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.2s ease;
+        }
+
+        nav.menu-navegacion a:hover {
+            color: var(--color-acento-cyan);
+        }
+
+        /* Sección Hero Principal */
+        .seccion-hero {
+            background-color: var(--color-fondo-panel);
+            border: 1px solid var(--color-borde-primario);
+            border-radius: 8px;
+            padding: 60px 40px;
+            margin: 50px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .seccion-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--color-acento-cyan), var(--color-acento-azul));
+        }
+
+        .etiqueta-estado {
+            color: var(--color-atencion);
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            border: 1px solid var(--color-atencion);
+            padding: 6px 16px;
+            display: inline-block;
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+            background-color: rgba(0, 212, 255, 0.03);
+            border-radius: 2px;
+        }
+
+        .seccion-hero h2 {
+            font-size: 2.2rem;
+            color: #ffffff;
+            margin-bottom: 20px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .seccion-hero p {
+            color: var(--color-texto-secundario);
+            font-size: 1.05rem;
+            max-width: 850px;
             margin-bottom: 30px;
         }
 
-        .badge {
-            display: inline-block;
-            background-color: rgba(6, 182, 212, 0.1);
-            color: var(--accent-cyan);
-            padding: 8px 16px;
-            border-radius: 20px;
+        .grupo-botones {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-sistema {
+            background-color: var(--color-acento-azul);
+            color: #ffffff;
+            padding: 12px 24px;
+            text-decoration: none;
+            font-weight: 600;
             font-size: 0.9rem;
-            border: 1px solid rgba(6, 182, 212, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            border: 1px solid var(--color-borde-secundario);
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-sistema:hover {
+            background-color: #0052cc;
+            border-color: var(--color-acento-cyan);
+        }
+
+        .btn-sistema-secundario {
+            background-color: transparent;
+            color: var(--color-texto-principal);
+            padding: 12px 24px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            border: 1px solid var(--color-borde-primario);
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-sistema-secundario:hover {
+            background-color: var(--color-fondo-hover);
+        }
+
+        /* Secciones de Grilla y Tarjetas */
+        .bloque-seccion-titulo {
+            margin: 60px 0 30px 0;
+            border-bottom: 1px solid var(--color-borde-primario);
+            padding-bottom: 15px;
+        }
+
+        .bloque-seccion-titulo h3 {
+            font-size: 1.5rem;
+            color: #ffffff;
             text-transform: uppercase;
             letter-spacing: 1px;
         }
 
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 40px 20px;
-        }
-
-        .section-title {
-            font-size: 2rem;
-            margin-bottom: 30px;
-            text-align: center;
-            color: var(--text-main);
-        }
-
-        .grid {
+        .grid-tres-columnas {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
             gap: 25px;
             margin-bottom: 60px;
         }
 
-        .card {
-            background-color: var(--card-bg);
-            border: 1px solid rgba(139, 92, 246, 0.2);
-            border-radius: 12px;
+        .tarjeta-corporativa {
+            background-color: var(--color-fondo-tarjeta);
+            border: 1px solid var(--color-borde-primario);
+            border-radius: 6px;
             padding: 30px;
-            transition: transform 0.3s ease, border-color 0.3s ease;
+            transition: transform 0.2s ease, background-color 0.2s ease;
         }
 
-        .card:hover {
-            transform: translateY(-5px);
-            border-color: var(--accent-cyan);
+        .tarjeta-corporativa:hover {
+            background-color: var(--color-fondo-hover);
+            transform: translateY(-3px);
         }
 
-        .card h3 {
-            font-size: 1.4rem;
+        .tarjeta-corporativa h4 {
+            color: #ffffff;
+            font-size: 1.15rem;
             margin-bottom: 15px;
-            color: var(--accent-cyan);
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
-        .card p {
-            color: var(--text-muted);
-            line-height: 1.6;
+        .tarjeta-corporativa p {
+            color: var(--color-texto-secundario);
+            font-size: 0.95rem;
         }
 
-        .store-preview {
-            background: linear-gradient(135deg, #131c2e 0%, #1a103c 100%);
-            border: 2px dashed var(--accent-purple);
-            border-radius: 16px;
-            padding: 50px 20px;
+        /* Sección de Métricas e Indicadores */
+        .seccion-metricas {
+            background-color: var(--color-fondo-panel);
+            border: 1px solid var(--color-borde-primario);
+            border-radius: 6px;
+            padding: 40px;
+            margin-bottom: 60px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
             text-align: center;
+        }
+
+        .metrica-item .numero {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--color-acento-cyan);
+            margin-bottom: 5px;
+        }
+
+        .metrica-item .etiqueta {
+            font-size: 0.85rem;
+            color: var(--color-texto-secundario);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Sección Informativa Detallada */
+        .seccion-detalle {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
             margin-bottom: 60px;
         }
 
-        .store-preview h2 {
-            font-size: 2.2rem;
+        .caja-detalle-principal {
+            background-color: var(--color-fondo-tarjeta);
+            border: 1px solid var(--color-borde-primario);
+            padding: 40px;
+            border-radius: 6px;
+        }
+
+        .caja-detalle-principal h4 {
+            color: #ffffff;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+        }
+
+        .caja-detalle-principal p {
+            color: var(--color-texto-secundario);
             margin-bottom: 15px;
-            color: var(--text-main);
         }
 
-        .store-preview p {
-            color: var(--text-muted);
-            max-width: 600px;
-            margin: 0 auto 25px auto;
-            line-height: 1.6;
+        .caja-detalle-lateral {
+            background-color: var(--color-fondo-panel);
+            border: 1px solid var(--color-borde-primario);
+            padding: 40px;
+            border-radius: 6px;
         }
 
-        footer {
-            text-align: center;
-            padding: 40px 20px;
-            background-color: #07090f;
-            color: var(--text-muted);
+        .caja-detalle-lateral h4 {
+            color: var(--color-acento-cyan);
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .lista-tecnica {
+            list-style: none;
+        }
+
+        .lista-tecnica li {
+            color: var(--color-texto-secundario);
             font-size: 0.9rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(0, 68, 136, 0.3);
+        }
+
+        .lista-tecnica li:last-child {
+            border-bottom: none;
+        }
+
+        /* Pie de Página */
+        footer {
+            background-color: var(--color-fondo-panel);
+            border-top: 2px solid var(--color-borde-primario);
+            padding: 40px 0;
+            margin-top: 80px;
+        }
+
+        .footer-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-texto {
+            color: var(--color-texto-secundario);
+            font-size: 0.85rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            color: var(--color-texto-secundario);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--color-acento-cyan);
+        }
+
+        @media (max-width: 768px) {
+            .seccion-detalle {
+                grid-template-columns: 1fr;
+            }
+            .header-flex {
+                flex-direction: column;
+                gap: 20px;
+            }
+            nav.menu-navegacion ul {
+                gap: 15px;
+            }
         }
     </style>
 </head>
 <body>
 
+    <!-- Cabecera del Sistema -->
     <header>
-        <h1>Aurora Craftox Games</h1>
-        <p class="subtitle">Forjando experiencias digitales sin límites</p>
-        <span class="badge">Próximamente en línea</span>
+        <div class="contenedor-general">
+            <div class="header-flex">
+                <div class="logo-marca">
+                    <div class="logo-simbolo">AC</div>
+                    <h1 class="logo-texto">Aurora Craftox Games</h1>
+                </div>
+                <nav class="menu-navegacion">
+                    <ul>
+                        <li><a href="#infraestructura">Infraestructura</a></li>
+                        <li><a href="#ecosistema">Ecosistema</a></li>
+                        <li><a href="#desarrollo">Desarrollo</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
     </header>
 
-    <div class="container">
-        
-        <!-- Sección de la Tienda de Apps -->
-        <div class="store-preview">
-            <h2>Nuestra Próxima Tienda de Apps</h2>
-            <p>Estamos cocinando un espacio exclusivo donde podrás descargar herramientas, utilidades y videojuegos independientes desarrollados por nosotros y creadores asociados. Todo rápido, seguro y optimizado.</p>
-            <span class="badge" style="background-color: rgba(139, 92, 246, 0.1); color: var(--accent-purple); border-color: rgba(139, 92, 246, 0.3);">Acceso Anticipado Muy Pronto</span>
+    <!-- Contenido Principal -->
+    <main class="contenedor-general">
+
+        <!-- Sección Hero -->
+        <section class="seccion-hero">
+            <div class="etiqueta-estado">Fase Activa de Ingeniería y Arquitectura</div>
+            <h2>Construcción del Ecosistema Tecnológico de Nueva Generación</h2>
+            <p>
+                Aurora Craftox Games se encuentra desarrollando de manera íntegra su propia plataforma de distribución de software y soluciones de infraestructura digital. Nuestro enfoque prioriza la estabilidad de ejecución, el rendimiento absoluto del hardware y la seguridad estricta de los datos.
+            </p>
+            <div class="grupo-botones">
+                <a href="#ecosistema" class="btn-sistema">Explorar Componentes</a>
+                <a href="#infraestructura" class="btn-sistema-secundario">Documentación Técnica</a>
+            </div>
+        </section>
+
+        <!-- Bloque de Métricas Corporativas -->
+        <section class="seccion-metricas">
+            <div class="metrica-item">
+                <div class="numero">100%</div>
+                <div class="etiqueta">Código Propietario</div>
+            </div>
+            <div class="metrica-item">
+                <div class="numero">0.02ms</div>
+                <div class="etiqueta">Latencia de Red Proyectada</div>
+            </div>
+            <div class="metrica-item">
+                <div class="numero">3</div>
+                <div class="etiqueta">Pilares de Infraestructura</div>
+            </div>
+            <div class="metrica-item">
+                <div class="numero">24/7</div>
+                <div class="etiqueta">Monitoreo de Servidores</div>
+            </div>
+        </section>
+
+        <!-- Sección de Ecosistema / Tienda de Apps -->
+        <div id="ecosistema" class="bloque-seccion-titulo">
+            <h3>Componentes del Ecosistema de Distribución</h3>
         </div>
 
-        <h2 class="section-title">Lo que se viene en la plataforma</h2>
-
-        <!-- Características inventadas piolas -->
-        <div class="grid">
-            <div class="card">
-                <h3>Sistema Aurora Cloud</h3>
-                <p>Sincroniza tus progresos, configuraciones y datos de usuario en la nube de forma automática para no perder nada nunca.</p>
-            </div>
-            
-            <div class="card">
-                <h3>Modo sin Anuncios</h3>
-                <p>Una interfaz limpia y directa al grano. Cero publicidad molesta, pop-ups extraños o tiempos de espera innecesarios.</p>
+        <section class="grid-tres-columnas">
+            <div class="tarjeta-corporativa">
+                <h4>🚀 Craftox App Store</h4>
+                <p>Plataforma de distribución de aplicaciones nativa orientada a la eficiencia operativa. Diseñada para ofrecer un catálogo curado de software de utilidad y entretenimiento, eliminando dependencias de terceros y optimizando tiempos de descarga.</p>
             </div>
 
-            <div class="card">
-                <h3>Optimizador de Rendimiento</h3>
-                <p>Herramienta integrada para asegurar que cada software o juego corra fluido incluso en equipos de gama baja.</p>
+            <div class="tarjeta-corporativa">
+                <h4>⚡ Cloud Synchronization Engine</h4>
+                <p>Infraestructura de almacenamiento en la nube altamente redundante. Garantiza la persistencia de perfiles, configuraciones y estados de ejecución en tiempo real mediante protocolos de encriptación avanzados.</p>
             </div>
+
+            <div class="tarjeta-corporativa">
+                <h4>🛡️ Módulo Anti-Lag y Rendimiento</h4>
+                <p>Herramienta integrada de gestión de recursos a nivel de núcleo. Analiza y optimiza de forma dinámica la asignación de memoria y ciclos de procesamiento para asegurar estabilidad absoluta durante la ejecución.</p>
+            </div>
+        </section>
+
+        <!-- Sección de Desarrollo y Detalles Técnicos -->
+        <div id="infraestructura" class="bloque-seccion-titulo">
+            <h3>Arquitectura y Especificaciones de Red</h3>
         </div>
 
-    </div>
+        <section class="seccion-detalle">
+            <div class="caja-detalle-principal">
+                <h4>Fundamentos de Ingeniería de Software</h4>
+                <p>
+                    En Aurora Craftox Games entendemos que la estabilidad de un producto digital depende directamente de la calidad de sus cimientos arquitectónicos. Por este motivo, todos nuestros sistemas están concebidos bajo principios de diseño modular, permitiendo un escalado fluido sin comprometer los recursos de las terminales de los usuarios.
+                </p>
+                <p>
+                    Nuestros protocolos de comunicación interna operan bajo estándares estrictos de validación de integridad, asegurando que cada paquete de datos transmitido entre la tienda de aplicaciones y el cliente final se procese de manera limpia y sin interferencias externas.
+                </p>
+                <p>
+                    Actualmente, los equipos de ingeniería de backend y frontend trabajan conjuntamente en las fases de pruebas de estrés y validación de seguridad de la infraestructura principal.
+                </p>
+            </div>
 
-    <footer>
-        <p>&copy; 2026 Aurora Craftox Games. Todos los derechos reservados.</p>
+            <div class="caja-detalle-lateral">
+                <h4>Parámetros Técnicos</h4>
+                <ul class="lista-tecnica">
+                    <li>Arquitectura Modular Distribuida</li>
+                    <li>Cifrado de Extremo a Extremo</li>
+                    <li>Compresión de Datos en Tiempo Real</li>
+                    <li>Compatibilidad Multiplataforma</li>
+                    <li>Gestión Dinámica de Memoria RAM</li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Pie de Página Institucional -->
+    <footer id="contacto">
+        <div class="contenedor-general">
+            <div class="footer-flex">
+                <div class="footer-texto">
+                    &copy; 2026 Aurora Craftox Games. Todos los derechos reservados. Infraestructura y desarrollo de software avanzado.
+                </div>
+                <div class="footer-links">
+                    <a href="#">Privacidad</a>
+                    <a href="#">Términos de Servicio</a>
+                    <a href="#">Seguridad</a>
+                    <a href="#">Soporte Técnico</a>
+                </div>
+            </div>
+        </div>
     </footer>
 
 </body>
 </html>
+           
